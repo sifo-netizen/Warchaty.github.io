@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ورشة — خمس أدوات في مكان واحد</title>
+<title>ورشة — أدوات عملية في مكان واحد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -178,55 +178,11 @@
   .spinner{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--brass);animation:spin .7s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
-  .summary-out{white-space:pre-wrap;font-size:14.5px;line-height:1.75;}
-
   /* QR */
   .qr-preview{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
   #qr-canvas-holder{background:#fff;padding:12px;border:1px solid var(--line);border-radius:8px;}
   .qr-list-row{display:flex;align-items:center;gap:10px;}
 
-  /* Scheduler */
-  .queue-item{
-    display:flex;justify-content:space-between;align-items:flex-start;
-    gap:14px;padding:14px 0;border-bottom:1px solid var(--line);
-  }
-  .queue-item:last-child{border-bottom:none;}
-  .queue-content{white-space:pre-wrap;font-size:14px;margin:0 0 6px;}
-  .queue-meta{font-size:12px;color:var(--ink-soft);}
-  .badge{
-    font-size:11px;font-family:'IBM Plex Mono',monospace;
-    padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--ink-soft);
-  }
-  .badge.due{color:var(--brass-dark);border-color:#EBDCC0;background:#FBF4E8;}
-
-  /* CV */
-  .cv-layout{display:flex;gap:22px;align-items:flex-start;}
-  .cv-form-col{flex:1;min-width:320px;}
-  .cv-preview-col{flex:1;min-width:320px;position:sticky;top:20px;}
-  .cv-entry{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;background:#FBFAF7;}
-  .cv-entry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-  .cv-entry-head span{font-size:12.5px;color:var(--ink-soft);font-weight:500;}
-
-  #cv-preview{
-    background:#fff;border:1px solid var(--line);border-radius:4px;
-    padding:34px 30px;min-height:400px;font-size:13px;line-height:1.6;
-  }
-  .cv-name{font-size:21px;font-weight:700;margin:0 0 2px;}
-  .cv-title{color:var(--brass-dark);font-size:13.5px;margin:0 0 10px;font-weight:500;}
-  .cv-contact{font-size:12px;color:var(--ink-soft);margin:0 0 16px;}
-  .cv-section-title{
-    font-size:12px;font-weight:700;color:var(--teal);
-    border-bottom:1px solid var(--line);padding-bottom:4px;margin:16px 0 8px;
-  }
-  .cv-item{margin-bottom:10px;}
-  .cv-item-top{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px;}
-  .cv-item-sub{font-size:12px;color:var(--ink-soft);margin:1px 0 3px;}
-  .cv-item-desc{font-size:12px;white-space:pre-wrap;}
-  .cv-skills{display:flex;flex-wrap:wrap;gap:6px;}
-  .cv-skill-chip{
-    font-size:11.5px;background:#F1EEE6;border:1px solid var(--line);
-    padding:3px 9px;border-radius:20px;
-  }
 
   /* File-to-PDF */
   .file-chip{
@@ -236,13 +192,7 @@
   .file-chip-name{font-size:13px;}
   .file-chip-meta{font-size:11.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
 
-  @media print{
-    body *{visibility:hidden;}
-    #cv-preview, #cv-preview *{visibility:visible;}
-    #cv-preview{position:absolute;top:0;right:0;left:0;border:none;padding:0;}
-  }
 
-  @media (max-width: 860px){
     .app-shell{flex-direction:column;}
     .rail{
       width:100%;flex:none;height:auto;position:relative;
@@ -252,8 +202,6 @@
     .nav{flex-direction:row;overflow-x:auto;gap:6px;}
     .nav-item .n-label{white-space:nowrap;}
     .main{padding:24px 18px 60px;max-width:none;}
-    .cv-layout{flex-direction:column;}
-    .cv-preview-col{position:static;}
   }
 </style>
 </head>
@@ -264,23 +212,11 @@
     <div class="brand">
       <span class="brand-mark">ورشة</span>
     </div>
-    <p class="brand-sub">خمس أدوات عمل، بلا حساب وبلا تعقيد</p>
+    <p class="brand-sub">أدوات عملية، بلا حساب وبلا تعقيد</p>
     <ul class="nav" id="nav-list">
-      <li class="nav-item active" data-panel="pdf-summary">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h6M9 9.5h2"/></svg>
-        <span class="n-label">تلخيص PDF</span>
-      </li>
-      <li class="nav-item" data-panel="qr">
+      <li class="nav-item active" data-panel="qr">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v.01"/></svg>
         <span class="n-label">رموز QR وإحصائيات</span>
-      </li>
-      <li class="nav-item" data-panel="scheduler">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
-        <span class="n-label">جدولة المنشورات</span>
-      </li>
-      <li class="nav-item" data-panel="cv">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="9" r="2.2"/><path d="M8 16c1-2 7-2 8 0"/></svg>
-        <span class="n-label">السيرة الذاتية</span>
       </li>
       <li class="nav-item" data-panel="tofile">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
@@ -291,40 +227,8 @@
 
   <main class="main">
 
-    <!-- ============ 1. PDF SUMMARY ============ -->
-    <section class="panel active" id="panel-pdf-summary">
-      <div class="panel-head">
-        <h1 class="panel-title">تلخيص ملفات PDF</h1>
-        <p class="panel-desc">ارفع ملف PDF نصّي، واختر طول الملخص المطلوب.</p>
-      </div>
-      <div class="card">
-        <div class="field">
-          <label>ملف PDF</label>
-          <input type="file" id="pdf-file" accept="application/pdf">
-        </div>
-        <div class="row">
-          <div class="field" style="max-width:220px;">
-            <label>طول الملخص</label>
-            <select id="pdf-length">
-              <option value="short">قصير</option>
-              <option value="medium" selected>متوسط</option>
-              <option value="detailed">مفصّل</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn-primary" id="pdf-summarize-btn">لخّص الملف</button>
-        <div id="pdf-status" style="margin-top:14px;"></div>
-        <p class="hint">يدعم الملفات النصية المستخرجة رقميًا. الملفات الممسوحة ضوئيًا (صور بلا طبقة نص) غير مدعومة حاليًا.</p>
-      </div>
-      <div class="card" id="pdf-result-card" style="display:none;">
-        <div class="stat-row" id="pdf-meta"></div>
-        <div class="divider"></div>
-        <div class="summary-out" id="pdf-summary-out"></div>
-      </div>
-    </section>
-
     <!-- ============ 2. QR ============ -->
-    <section class="panel" id="panel-qr">
+    <section class="panel active" id="panel-qr">
       <div class="panel-head">
         <h1 class="panel-title">إنشاء رموز QR مع إحصائيات</h1>
         <p class="panel-desc">أنشئ رمزًا لأي رابط أو نص، وتابع سجل ما أنشأته.</p>
@@ -365,93 +269,6 @@
         </table>
         <div class="empty" id="qr-empty" style="display:none;">لا توجد رموز حتى الآن</div>
         <p class="hint note">هذا سجل محلي لعدد الرموز التي أنشأتها ووقت إنشائها. تتبّع عدد المسحات الفعلية لكل رمز يتطلب خادمًا لإعادة التوجيه، وهو غير متاح في هذه الأداة.</p>
-      </div>
-    </section>
-
-    <!-- ============ 3. SCHEDULER ============ -->
-    <section class="panel" id="panel-scheduler">
-      <div class="panel-head">
-        <h1 class="panel-title">جدولة منشورات لمنصة واحدة</h1>
-        <p class="panel-desc">جهّز محتوى منصتك وحدد له موعدًا، واحتفظ بتقويم منشورات منظم.</p>
-      </div>
-      <div class="card">
-        <div class="row">
-          <div class="field" style="max-width:200px;">
-            <label>المنصة</label>
-            <select id="sch-platform">
-              <option value="x" data-limit="280">X (تويتر)</option>
-              <option value="instagram" data-limit="2200">إنستغرام</option>
-              <option value="linkedin" data-limit="3000">لينكدإن</option>
-              <option value="facebook" data-limit="63206">فيسبوك</option>
-            </select>
-          </div>
-          <div class="field" style="max-width:240px;">
-            <label>موعد النشر</label>
-            <input type="datetime-local" id="sch-time">
-          </div>
-        </div>
-        <div class="field">
-          <label>نص المنشور</label>
-          <textarea id="sch-content" maxlength="63206"></textarea>
-          <span class="hint" id="sch-counter">0 / 280 حرف</span>
-        </div>
-        <button class="btn-primary" id="sch-add-btn">إضافة إلى الجدول</button>
-        <p class="hint note">هذه الأداة تنظّم محتواك ومواعيده محليًا ولا تملك اتصالًا فعليًا بحسابك على المنصة، لذلك لا تنشر تلقائيًا. عند حلول الموعد — وإذا كانت الصفحة مفتوحة — ستصلك رسالة تنبيه لنسخ المنشور ونشره يدويًا.</p>
-      </div>
-
-      <div class="card">
-        <p style="margin:0 0 4px;font-weight:600;font-size:14px;">قائمة الانتظار</p>
-        <div id="sch-list"></div>
-        <div class="empty" id="sch-empty" style="display:none;">لا توجد منشورات مجدولة</div>
-      </div>
-    </section>
-
-    <!-- ============ 4. CV ============ -->
-    <section class="panel" id="panel-cv">
-      <div class="panel-head">
-        <h1 class="panel-title">إنشاء سيرة ذاتية احترافية</h1>
-        <p class="panel-desc">املأ البيانات على اليمين وستظهر السيرة جاهزة على اليسار.</p>
-      </div>
-
-      <div class="cv-layout">
-        <div class="cv-form-col">
-          <div class="card">
-            <p style="margin:0 0 10px;font-weight:600;font-size:14px;">البيانات الأساسية</p>
-            <div class="row">
-              <div class="field"><label>الاسم الكامل</label><input type="text" id="cv-name" placeholder="محمد أحمد"></div>
-              <div class="field"><label>المسمى الوظيفي</label><input type="text" id="cv-title" placeholder="مطوّر واجهات أمامية"></div>
-            </div>
-            <div class="row">
-              <div class="field"><label>البريد الإلكتروني</label><input type="email" id="cv-email"></div>
-              <div class="field"><label>الهاتف</label><input type="tel" id="cv-phone"></div>
-              <div class="field"><label>المدينة</label><input type="text" id="cv-city"></div>
-            </div>
-            <div class="field"><label>نبذة مختصرة</label><textarea id="cv-summary" style="min-height:70px;"></textarea></div>
-          </div>
-
-          <div class="card">
-            <div class="cv-entry-head"><p style="margin:0;font-weight:600;font-size:14px;">الخبرات العملية</p><button class="btn-ghost btn-sm" id="cv-add-exp">+ إضافة خبرة</button></div>
-            <div id="cv-exp-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="cv-entry-head"><p style="margin:0;font-weight:600;font-size:14px;">التعليم</p><button class="btn-ghost btn-sm" id="cv-add-edu">+ إضافة مؤهل</button></div>
-            <div id="cv-edu-list"></div>
-          </div>
-
-          <div class="card">
-            <p style="margin:0 0 10px;font-weight:600;font-size:14px;">المهارات</p>
-            <div class="field"><label>افصل بين المهارات بفاصلة</label><input type="text" id="cv-skills" placeholder="React, تصميم واجهات, إدارة الوقت"></div>
-          </div>
-
-          <button class="btn-primary" id="cv-print-btn">تحميل PDF (عبر الطباعة)</button>
-        </div>
-
-        <div class="cv-preview-col">
-          <div id="cv-preview">
-            <p class="empty">ابدأ بتعبئة البيانات لمعاينة السيرة</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -497,101 +314,22 @@ document.getElementById('nav-list').addEventListener('click', (e)=>{
 });
 
 /* ============================================================
-   1. PDF SUMMARIZER
-   ============================================================ */
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-async function extractPdfText(file){
-  const buf = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({data: buf}).promise;
-  let text = '';
-  const maxPages = Math.min(pdf.numPages, 40);
-  for(let i=1;i<=maxPages;i++){
-    const page = await pdf.getPage(i);
-    const content = await page.getTextContent();
-    text += content.items.map(it=>it.str).join(' ') + '\n';
-  }
-  return {text: text.trim(), totalPages: pdf.numPages, extractedPages: maxPages};
-}
-
-const LENGTH_CFG = {
-  short:    {tokens:300,  instruction:'في حدود 4 إلى 6 نقاط مختصرة جدًا فقط.'},
-  medium:   {tokens:600,  instruction:'في حدود 8 إلى 10 نقاط، مسبوقة بجملة تمهيدية واحدة.'},
-  detailed: {tokens:1100, instruction:'ملخص مفصّل مقسم إلى محاور رئيسية بعناوين قصيرة، مع نقاط فرعية تحت كل محور.'}
-};
-
-async function summarizeText(text, lengthKey){
-  const cfg = LENGTH_CFG[lengthKey];
-  const prompt = `لخّص النص التالي المستخرج من ملف PDF. اكتب الملخص بنفس لغة النص الأصلي، وابدأ مباشرة بالملخص دون أي مقدمات مثل "إليك الملخص". ${cfg.instruction}\n\nالنص:\n${text.slice(0,18000)}`;
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({
-      model:'claude-sonnet-4-6',
-      max_tokens: cfg.tokens,
-      messages:[{role:'user', content: prompt}]
-    })
-  });
-  if(!res.ok) throw new Error('تعذّر الاتصال بخدمة التلخيص');
-  const data = await res.json();
-  return (data.content||[]).map(b=>b.text||'').join('\n').trim();
-}
-
-document.getElementById('pdf-summarize-btn').addEventListener('click', async ()=>{
-  const fileInput = document.getElementById('pdf-file');
-  const statusEl = document.getElementById('pdf-status');
-  const resultCard = document.getElementById('pdf-result-card');
-  const btn = document.getElementById('pdf-summarize-btn');
-  const file = fileInput.files[0];
-  if(!file){ statusEl.innerHTML = '<p class="hint" style="color:var(--danger);">الرجاء اختيار ملف PDF أولًا.</p>'; return; }
-
-  btn.disabled = true;
-  resultCard.style.display = 'none';
-  statusEl.innerHTML = '<div class="loading"><span class="spinner"></span> جاري استخراج النص من الملف…</div>';
-
-  try{
-    const {text, totalPages, extractedPages} = await extractPdfText(file);
-    if(!text || text.length < 30){
-      statusEl.innerHTML = '<p class="hint" style="color:var(--danger);">لم يتم العثور على نص قابل للاستخراج. قد يكون الملف عبارة عن صور ممسوحة ضوئيًا.</p>';
-      btn.disabled = false;
-      return;
-    }
-    statusEl.innerHTML = '<div class="loading"><span class="spinner"></span> جاري إعداد الملخص…</div>';
-    const lengthKey = document.getElementById('pdf-length').value;
-    const summary = await summarizeText(text, lengthKey);
-
-    document.getElementById('pdf-meta').innerHTML = `
-      <div class="stat"><span class="stat-num mono">${totalPages}</span><span class="stat-label">عدد الصفحات</span></div>
-      <div class="stat"><span class="stat-num mono">${extractedPages}</span><span class="stat-label">صفحات تمت معالجتها</span></div>
-      <div class="stat"><span class="stat-num mono">${text.length.toLocaleString('ar')}</span><span class="stat-label">عدد الأحرف المستخرجة</span></div>
-    `;
-    document.getElementById('pdf-summary-out').textContent = summary;
-    resultCard.style.display = 'block';
-    statusEl.innerHTML = '';
-  }catch(err){
-    statusEl.innerHTML = `<p class="hint" style="color:var(--danger);">حدث خطأ: ${err.message}</p>`;
-  }finally{
-    btn.disabled = false;
-  }
-});
-
-/* ============================================================
-   2. QR CODES + STATS  (uses window.storage)
+   1. QR CODES + LOCAL STATS
    ============================================================ */
 async function loadQrHistory(){
   try{
-    const res = await window.storage.list('qr:');
-    if(!res || !res.keys || !res.keys.length) return [];
-    const items = [];
-    for(const k of res.keys){
-      try{
-        const r = await window.storage.get(k, false);
-        if(r && r.value) items.push(JSON.parse(r.value));
-      }catch(e){}
-    }
-    items.sort((a,b)=> b.createdAt - a.createdAt);
-    return items;
+    const raw = localStorage.getItem('worsha:qr-history');
+    const items = raw ? JSON.parse(raw) : [];
+    return Array.isArray(items) ? items.sort((a,b)=>b.createdAt-a.createdAt) : [];
   }catch(e){ return []; }
+}
+
+function saveQrHistory(items){
+  try{
+    localStorage.setItem('worsha:qr-history', JSON.stringify(items));
+  }catch(e){
+    alert('تعذّر حفظ السجل. قد تكون مساحة التخزين ممتلئة أو معطّلة.');
+  }
 }
 
 function renderQrStats(items){
@@ -653,9 +391,8 @@ document.getElementById('qr-generate-btn').addEventListener('click', async ()=>{
   if(!content) return;
   drawQr(content, label);
   const entry = { id: 'q'+Date.now()+Math.random().toString(36).slice(2,7), content, label, createdAt: Date.now() };
-  try{
-    await window.storage.set('qr:'+entry.id, JSON.stringify(entry), false);
-  }catch(e){}
+  qrItemsCache.unshift(entry);
+  saveQrHistory(qrItemsCache);
   document.getElementById('qr-content').value='';
   document.getElementById('qr-label').value='';
   refreshQr();
@@ -671,238 +408,7 @@ document.getElementById('qr-table-body').addEventListener('click', (e)=>{
 refreshQr();
 
 /* ============================================================
-   3. POST SCHEDULER
-   ============================================================ */
-const platformSelect = document.getElementById('sch-platform');
-const schContent = document.getElementById('sch-content');
-const schCounter = document.getElementById('sch-counter');
-
-function currentLimit(){
-  const opt = platformSelect.options[platformSelect.selectedIndex];
-  return parseInt(opt.dataset.limit, 10);
-}
-function updateCounter(){
-  const limit = currentLimit();
-  schContent.setAttribute('maxlength', limit);
-  schCounter.textContent = `${schContent.value.length} / ${limit} حرف`;
-}
-platformSelect.addEventListener('change', updateCounter);
-schContent.addEventListener('input', updateCounter);
-updateCounter();
-
-async function loadQueue(){
-  try{
-    const res = await window.storage.list('post:');
-    if(!res || !res.keys || !res.keys.length) return [];
-    const items = [];
-    for(const k of res.keys){
-      try{
-        const r = await window.storage.get(k, false);
-        if(r && r.value) items.push(JSON.parse(r.value));
-      }catch(e){}
-    }
-    items.sort((a,b)=> new Date(a.scheduledFor) - new Date(b.scheduledFor));
-    return items;
-  }catch(e){ return []; }
-}
-
-const PLATFORM_LABEL = {x:'X', instagram:'إنستغرام', linkedin:'لينكدإن', facebook:'فيسبوك'};
-
-async function renderQueue(){
-  const items = await loadQueue();
-  const list = document.getElementById('sch-list');
-  const empty = document.getElementById('sch-empty');
-  if(!items.length){ list.innerHTML=''; empty.style.display='block'; return; }
-  empty.style.display='none';
-  const now = Date.now();
-  list.innerHTML = items.map(p=>{
-    const due = new Date(p.scheduledFor).getTime() <= now;
-    const dt = new Date(p.scheduledFor).toLocaleString('ar', {dateStyle:'medium', timeStyle:'short'});
-    return `<div class="queue-item">
-      <div style="flex:1;">
-        <p class="queue-content">${escapeHtml(p.content)}</p>
-        <span class="queue-meta">${PLATFORM_LABEL[p.platform]||p.platform} · ${dt}</span>
-        ${due ? '<span class="badge due" style="margin-right:8px;">حان وقت النشر</span>' : ''}
-      </div>
-      <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="btn-ghost btn-sm" data-copy="${p.id}">نسخ</button>
-        <button class="btn-danger btn-sm" data-del="${p.id}">حذف</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-document.getElementById('sch-add-btn').addEventListener('click', async ()=>{
-  const content = schContent.value.trim();
-  const time = document.getElementById('sch-time').value;
-  if(!content || !time) return;
-  const entry = {
-    id: 'p'+Date.now()+Math.random().toString(36).slice(2,7),
-    content, platform: platformSelect.value, scheduledFor: time,
-    createdAt: Date.now()
-  };
-  try{ await window.storage.set('post:'+entry.id, JSON.stringify(entry), false); }catch(e){}
-  schContent.value=''; updateCounter();
-  if('Notification' in window && Notification.permission === 'default'){
-    Notification.requestPermission();
-  }
-  renderQueue();
-});
-
-document.getElementById('sch-list').addEventListener('click', async (e)=>{
-  const copyBtn = e.target.closest('[data-copy]');
-  const delBtn = e.target.closest('[data-del]');
-  if(copyBtn){
-    const items = await loadQueue();
-    const item = items.find(i=>i.id===copyBtn.dataset.copy);
-    if(item) navigator.clipboard.writeText(item.content);
-    copyBtn.textContent = 'تم النسخ';
-    setTimeout(()=>copyBtn.textContent='نسخ', 1400);
-  }
-  if(delBtn){
-    try{ await window.storage.delete('post:'+delBtn.dataset.del, false); }catch(err){}
-    renderQueue();
-  }
-});
-
-setInterval(async ()=>{
-  const items = await loadQueue();
-  const now = Date.now();
-  for(const p of items){
-    const t = new Date(p.scheduledFor).getTime();
-    if(t <= now && t > now - 45000 && 'Notification' in window && Notification.permission === 'granted'){
-      new Notification('حان وقت نشر منشور مجدول', { body: p.content.slice(0,120) });
-    }
-  }
-  renderQueue();
-}, 30000);
-
-renderQueue();
-
-/* ============================================================
-   4. CV BUILDER
-   ============================================================ */
-let cvState = { experiences: [], education: [] };
-
-function addExpRow(){
-  const id = 'e'+Date.now()+Math.random().toString(36).slice(2,5);
-  cvState.experiences.push({id, company:'', role:'', period:'', desc:''});
-  renderExpForm();
-}
-function addEduRow(){
-  const id = 'u'+Date.now()+Math.random().toString(36).slice(2,5);
-  cvState.education.push({id, school:'', degree:'', period:''});
-  renderEduForm();
-}
-
-function renderExpForm(){
-  const wrap = document.getElementById('cv-exp-list');
-  wrap.innerHTML = cvState.experiences.map((x,idx)=>`
-    <div class="cv-entry" data-exp="${x.id}">
-      <div class="cv-entry-head"><span>خبرة ${idx+1}</span><button class="btn-ghost btn-sm" data-remove-exp="${x.id}">حذف</button></div>
-      <div class="row">
-        <div class="field"><label>المسمى الوظيفي</label><input type="text" data-exp-field="role" data-exp-id="${x.id}" value="${escapeHtml(x.role)}"></div>
-        <div class="field"><label>جهة العمل</label><input type="text" data-exp-field="company" data-exp-id="${x.id}" value="${escapeHtml(x.company)}"></div>
-      </div>
-      <div class="field"><label>الفترة</label><input type="text" placeholder="2022 — الآن" data-exp-field="period" data-exp-id="${x.id}" value="${escapeHtml(x.period)}"></div>
-      <div class="field"><label>وصف مختصر</label><textarea style="min-height:60px;" data-exp-field="desc" data-exp-id="${x.id}">${escapeHtml(x.desc)}</textarea></div>
-    </div>`).join('');
-  renderCvPreview();
-}
-function renderEduForm(){
-  const wrap = document.getElementById('cv-edu-list');
-  wrap.innerHTML = cvState.education.map((x,idx)=>`
-    <div class="cv-entry" data-edu="${x.id}">
-      <div class="cv-entry-head"><span>مؤهل ${idx+1}</span><button class="btn-ghost btn-sm" data-remove-edu="${x.id}">حذف</button></div>
-      <div class="row">
-        <div class="field"><label>الدرجة / التخصص</label><input type="text" data-edu-field="degree" data-edu-id="${x.id}" value="${escapeHtml(x.degree)}"></div>
-        <div class="field"><label>الجهة التعليمية</label><input type="text" data-edu-field="school" data-edu-id="${x.id}" value="${escapeHtml(x.school)}"></div>
-      </div>
-      <div class="field"><label>الفترة</label><input type="text" placeholder="2018 — 2022" data-edu-field="period" data-edu-id="${x.id}" value="${escapeHtml(x.period)}"></div>
-    </div>`).join('');
-  renderCvPreview();
-}
-
-document.getElementById('cv-add-exp').addEventListener('click', addExpRow);
-document.getElementById('cv-add-edu').addEventListener('click', addEduRow);
-
-document.getElementById('cv-exp-list').addEventListener('input', (e)=>{
-  const f = e.target.dataset.expField, id = e.target.dataset.expId;
-  if(!f) return;
-  const row = cvState.experiences.find(x=>x.id===id);
-  if(row){ row[f] = e.target.value; renderCvPreview(); }
-});
-document.getElementById('cv-exp-list').addEventListener('click', (e)=>{
-  const btn = e.target.closest('[data-remove-exp]');
-  if(!btn) return;
-  cvState.experiences = cvState.experiences.filter(x=>x.id!==btn.dataset.removeExp);
-  renderExpForm();
-});
-document.getElementById('cv-edu-list').addEventListener('input', (e)=>{
-  const f = e.target.dataset.eduField, id = e.target.dataset.eduId;
-  if(!f) return;
-  const row = cvState.education.find(x=>x.id===id);
-  if(row){ row[f] = e.target.value; renderCvPreview(); }
-});
-document.getElementById('cv-edu-list').addEventListener('click', (e)=>{
-  const btn = e.target.closest('[data-remove-edu]');
-  if(!btn) return;
-  cvState.education = cvState.education.filter(x=>x.id!==btn.dataset.removeEdu);
-  renderEduForm();
-});
-
-['cv-name','cv-title','cv-email','cv-phone','cv-city','cv-summary','cv-skills'].forEach(id=>{
-  document.getElementById(id).addEventListener('input', renderCvPreview);
-});
-
-function renderCvPreview(){
-  const name = document.getElementById('cv-name').value.trim();
-  const title = document.getElementById('cv-title').value.trim();
-  const email = document.getElementById('cv-email').value.trim();
-  const phone = document.getElementById('cv-phone').value.trim();
-  const city = document.getElementById('cv-city').value.trim();
-  const summary = document.getElementById('cv-summary').value.trim();
-  const skills = document.getElementById('cv-skills').value.split(',').map(s=>s.trim()).filter(Boolean);
-
-  if(!name && !title && !cvState.experiences.length && !cvState.education.length){
-    document.getElementById('cv-preview').innerHTML = '<p class="empty">ابدأ بتعبئة البيانات لمعاينة السيرة</p>';
-    return;
-  }
-
-  const contactBits = [email, phone, city].filter(Boolean).join(' · ');
-
-  const expHtml = cvState.experiences.filter(x=>x.role||x.company).map(x=>`
-    <div class="cv-item">
-      <div class="cv-item-top"><span>${escapeHtml(x.role||'—')}</span><span class="mono" style="font-weight:400;color:var(--ink-soft);">${escapeHtml(x.period)}</span></div>
-      <div class="cv-item-sub">${escapeHtml(x.company)}</div>
-      ${x.desc ? `<div class="cv-item-desc">${escapeHtml(x.desc)}</div>` : ''}
-    </div>`).join('');
-
-  const eduHtml = cvState.education.filter(x=>x.degree||x.school).map(x=>`
-    <div class="cv-item">
-      <div class="cv-item-top"><span>${escapeHtml(x.degree||'—')}</span><span class="mono" style="font-weight:400;color:var(--ink-soft);">${escapeHtml(x.period)}</span></div>
-      <div class="cv-item-sub">${escapeHtml(x.school)}</div>
-    </div>`).join('');
-
-  const skillsHtml = skills.length ? `<div class="cv-skills">${skills.map(s=>`<span class="cv-skill-chip">${escapeHtml(s)}</span>`).join('')}</div>` : '';
-
-  document.getElementById('cv-preview').innerHTML = `
-    <p class="cv-name">${escapeHtml(name||'الاسم الكامل')}</p>
-    ${title ? `<p class="cv-title">${escapeHtml(title)}</p>` : ''}
-    ${contactBits ? `<p class="cv-contact">${escapeHtml(contactBits)}</p>` : ''}
-    ${summary ? `<p style="font-size:12.5px;">${escapeHtml(summary)}</p>` : ''}
-    ${expHtml ? `<p class="cv-section-title">الخبرات العملية</p>${expHtml}` : ''}
-    ${eduHtml ? `<p class="cv-section-title">التعليم</p>${eduHtml}` : ''}
-    ${skillsHtml ? `<p class="cv-section-title">المهارات</p>${skillsHtml}` : ''}
-  `;
-}
-
-document.getElementById('cv-print-btn').addEventListener('click', ()=>{ window.print(); });
-
-addExpRow(); addEduRow();
-
-/* ============================================================
-   5. FILE TO PDF
+   2. FILE TO PDF
    ============================================================ */
 let toFileItems = [];
 
