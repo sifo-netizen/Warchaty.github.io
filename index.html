@@ -191,17 +191,27 @@
   }
   .file-chip-name{font-size:13px;}
   .file-chip-meta{font-size:11.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
-
-
+  .tool-output{background:#F7F5EF;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap;min-height:44px;font-family:'IBM Plex Mono',monospace;font-size:13px;direction:ltr;text-align:left;}
+  .image-result{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:8px;margin:8px 0;flex-wrap:wrap;}
+  .image-result img{width:76px;height:64px;object-fit:cover;border-radius:5px;background:#eee;}
+  .image-result .meta{flex:1;min-width:150px;font-size:12px;color:var(--ink-soft);}
+  .range-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  input[type=range]{accent-color:var(--brass);}
+  .status{font-size:13px;color:var(--teal);margin-top:10px;min-height:20px;}
+  .status.error{color:var(--danger);}
+  .code-area{width:100%;min-height:170px;direction:ltr;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+  .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .tool-grid .field{min-width:0;}
+  @media(max-width:760px){
     .app-shell{flex-direction:column;}
-    .rail{
-      width:100%;flex:none;height:auto;position:relative;
-      border-left:none;border-bottom:1px solid var(--line);
-      padding:18px;
-    }
+    .rail{width:100%;flex:none;height:auto;position:relative;border-left:none;border-bottom:1px solid var(--line);padding:16px;}
     .nav{flex-direction:row;overflow-x:auto;gap:6px;}
+    .nav-item{padding:9px 10px;}
     .nav-item .n-label{white-space:nowrap;}
-    .main{padding:24px 18px 60px;max-width:none;}
+    .main{padding:22px 14px 50px;max-width:none;}
+    .card{padding:16px;}
+    .tool-grid{grid-template-columns:1fr;}
+    table{display:block;overflow-x:auto;white-space:nowrap;}
   }
 </style>
 </head>
@@ -221,6 +231,18 @@
       <li class="nav-item" data-panel="tofile">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
         <span class="n-label">تحويل إلى PDF</span>
+      </li>
+      <li class="nav-item" data-panel="compress">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <span class="n-label">ضغط الصور</span>
+      </li>
+      <li class="nav-item" data-panel="shortener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg>
+        <span class="n-label">اختصار الروابط</span>
+      </li>
+      <li class="nav-item" data-panel="devtools">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg>
+        <span class="n-label">أدوات المطورين</span>
       </li>
     </ul>
   </nav>
@@ -294,6 +316,53 @@
           <button class="btn-primary" id="tofile-convert-btn" disabled>تحويل وتنزيل</button>
         </div>
         <p class="hint note">مدعوم حاليًا: JPG، PNG، TXT فقط. ملفات Word أو Excel أو PowerPoint غير مدعومة لأن تحويلها بدقة يتطلب خادمًا مخصصًا.</p>
+      </div>
+    </section>
+
+    <!-- Image Compressor -->
+    <section class="panel" id="panel-compress">
+      <div class="panel-head"><h1 class="panel-title">ضغط الصور</h1><p class="panel-desc">قلّل حجم صور JPG وPNG وWebP مباشرة داخل المتصفح، دون رفعها إلى خادم.</p></div>
+      <div class="card">
+        <div class="field"><label>اختر صورة أو عدة صور</label><input type="file" id="compress-input" accept="image/jpeg,image/png,image/webp" multiple></div>
+        <div class="row"><div class="field"><label>صيغة الإخراج</label><select id="compress-format"><option value="image/webp">WebP (حجم أصغر غالبًا)</option><option value="image/jpeg">JPG</option><option value="image/png">PNG (دون فقدان الجودة)</option></select></div><div class="field"><label>جودة الضغط: <span id="quality-value">75%</span></label><input type="range" id="compress-quality" min="10" max="100" value="75"></div></div>
+        <button class="btn-primary" id="compress-btn" disabled>ضغط الصور</button><div id="compress-status" class="status"></div><div id="compress-results"></div>
+        <p class="hint note">المعالجة تتم محليًا على جهازك. الجودة تؤثر في JPG وWebP، أما PNG فيُحفظ دون فقدان جودة، وقد لا ينخفض حجمه كثيرًا.</p>
+      </div>
+    </section>
+
+    <!-- URL Shortener -->
+    <section class="panel" id="panel-shortener">
+      <div class="panel-head"><h1 class="panel-title">اختصار الروابط</h1><p class="panel-desc">حوّل الرابط الطويل إلى رابط أقصر يمكن نسخه ومشاركته.</p></div>
+      <div class="card">
+        <div class="field"><label>الرابط الأصلي</label><input type="url" id="short-url" placeholder="https://example.com/long-page"></div>
+        <button class="btn-primary" id="shorten-btn">اختصار الرابط</button>
+        <div id="short-status" class="status"></div>
+        <div id="short-result" style="display:none;margin-top:14px;"><label>الرابط المختصر</label><div class="row" style="align-items:center;"><input type="text" id="short-output" readonly style="flex:1;min-width:180px;direction:ltr;"><button class="btn-ghost" id="copy-short-btn">نسخ</button></div></div>
+        <p class="hint note">تستخدم هذه الأداة خدمة is.gd الخارجية. الروابط المختصرة تُنشأ وتُدار لدى مزوّد الخدمة، وليست روابط على نطاقك الخاص. لا تختصر روابط خاصة أو حساسة.</p>
+      </div>
+    </section>
+
+    <!-- Developer Tools -->
+    <section class="panel" id="panel-devtools">
+      <div class="panel-head"><h1 class="panel-title">أدوات المطورين</h1><p class="panel-desc">أدوات سريعة للتعامل مع JSON وBase64 والنصوص والمعرّفات.</p></div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;">منسّق JSON</h3>
+        <div class="field"><label>أدخل JSON</label><textarea id="json-input" class="code-area" placeholder='{"name":"Sifo","active":true}'></textarea></div>
+        <div class="row"><button class="btn-primary" id="json-format">تنسيق JSON</button><button class="btn-ghost" id="json-minify">ضغط JSON</button><button class="btn-ghost" id="json-copy">نسخ الناتج</button></div>
+        <pre class="tool-output" id="json-output">ستظهر النتيجة هنا</pre><div class="status" id="json-status"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;">Base64</h3>
+        <div class="field"><label>النص أو Base64</label><textarea id="base-input" class="code-area" placeholder="اكتب النص هنا..."></textarea></div>
+        <div class="row"><button class="btn-primary" id="base-encode">ترميز إلى Base64</button><button class="btn-ghost" id="base-decode">فك الترميز</button><button class="btn-ghost" id="base-copy">نسخ</button></div>
+        <pre class="tool-output" id="base-output">ستظهر النتيجة هنا</pre><div class="status" id="base-status"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;">مولّد UUID</h3><p class="hint">أنشئ معرّفًا فريدًا عشوائيًا بالإصدار الرابع.</p>
+        <div class="row" style="align-items:center;"><button class="btn-primary" id="uuid-generate">إنشاء UUID</button><button class="btn-ghost" id="uuid-copy">نسخ</button></div><pre class="tool-output" id="uuid-output">اضغط على إنشاء UUID</pre><div class="status" id="uuid-status"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;">عداد النصوص</h3><div class="field"><label>النص</label><textarea id="count-input" placeholder="اكتب أو الصق النص هنا..."></textarea></div><div class="stat-row" id="count-stats"></div>
       </div>
     </section>
 
@@ -514,6 +583,77 @@ document.getElementById('tofile-convert-btn').addEventListener('click', async ()
     btn.disabled = false; btn.textContent = 'تحويل وتنزيل';
   }
 });
+
+/* ============================================================
+   IMAGE COMPRESSOR (client-side canvas)
+   ============================================================ */
+const compressInput = document.getElementById('compress-input');
+const compressBtn = document.getElementById('compress-btn');
+const compressFiles = [];
+compressInput.addEventListener('change', ()=>{
+  compressFiles.splice(0, compressFiles.length, ...Array.from(compressInput.files || []));
+  compressBtn.disabled = compressFiles.length === 0;
+  document.getElementById('compress-status').textContent = compressFiles.length ? `${compressFiles.length} صورة جاهزة للضغط` : '';
+  document.getElementById('compress-results').innerHTML = '';
+});
+document.getElementById('compress-quality').addEventListener('input', e=>{document.getElementById('quality-value').textContent=e.target.value+'%';});
+function formatBytes(bytes){return bytes < 1024*1024 ? (bytes/1024).toFixed(1)+' KB' : (bytes/1024/1024).toFixed(2)+' MB';}
+function canvasBlob(canvas, type, quality){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('تعذّر إنشاء الصورة الناتجة')),type,quality));}
+compressBtn.addEventListener('click', async ()=>{
+  const status=document.getElementById('compress-status'), results=document.getElementById('compress-results');
+  const type=document.getElementById('compress-format').value, quality=Number(document.getElementById('compress-quality').value)/100;
+  compressBtn.disabled=true; results.innerHTML=''; status.classList.remove('error');
+  try{
+    for(const file of compressFiles){
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)) continue;
+      const bitmap=await createImageBitmap(file); const canvas=document.createElement('canvas'); canvas.width=bitmap.width; canvas.height=bitmap.height;
+      const ctx=canvas.getContext('2d'); if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);} ctx.drawImage(bitmap,0,0); bitmap.close?.();
+      const blob=await canvasBlob(canvas,type,quality); const ext=type==='image/webp'?'webp':type==='image/png'?'png':'jpg';
+      const url=URL.createObjectURL(blob); const before=file.size, after=blob.size; const saved=before?Math.max(0,(1-after/before)*100):0;
+      const row=document.createElement('div'); row.className='image-result';
+      const img=document.createElement('img'); img.src=url; img.alt='معاينة الصورة المضغوطة';
+      const meta=document.createElement('div'); meta.className='meta'; meta.textContent=`${file.name}: ${formatBytes(before)} ← ${formatBytes(after)} | ${saved.toFixed(1)}% توفير`;
+      const a=document.createElement('a'); a.className='btn-ghost btn-sm'; a.textContent='تنزيل'; a.href=url; a.download=file.name.replace(/\.[^.]+$/,'')+'-compressed.'+ext;
+      row.append(img,meta,a); results.appendChild(row);
+    }
+    status.textContent='اكتمل ضغط الصور. يمكنك تنزيل كل صورة على حدة.';
+  }catch(err){status.textContent='تعذّر ضغط إحدى الصور: '+err.message;status.classList.add('error');}
+  finally{compressBtn.disabled=compressFiles.length===0;}
+});
+
+/* ============================================================
+   URL SHORTENER via is.gd public API
+   ============================================================ */
+document.getElementById('shorten-btn').addEventListener('click', async ()=>{
+  const input=document.getElementById('short-url'), status=document.getElementById('short-status'), btn=document.getElementById('shorten-btn');
+  let url; try{url=new URL(input.value.trim()); if(!['http:','https:'].includes(url.protocol)) throw new Error();}catch{status.textContent='أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://';status.classList.add('error');return;}
+  btn.disabled=true; status.classList.remove('error'); status.textContent='جارٍ اختصار الرابط…'; document.getElementById('short-result').style.display='none';
+  try{const endpoint='https://is.gd/create.php?format=json&url='+encodeURIComponent(url.href); const response=await fetch(endpoint); if(!response.ok) throw new Error('تعذّر الاتصال بخدمة الاختصار'); const data=await response.json(); if(data.errorcode) throw new Error(data.errormessage||'رفضت الخدمة هذا الرابط'); document.getElementById('short-output').value=data.shorturl; document.getElementById('short-result').style.display='block'; status.textContent='تم إنشاء الرابط المختصر بنجاح.';}
+  catch(err){status.textContent='لم نتمكن من اختصار الرابط. قد تكون الخدمة غير متاحة أو يمنع المتصفح الاتصال بها. '+err.message;status.classList.add('error');}
+  finally{btn.disabled=false;}
+});
+document.getElementById('copy-short-btn').addEventListener('click', async ()=>{try{await navigator.clipboard.writeText(document.getElementById('short-output').value);document.getElementById('short-status').textContent='تم نسخ الرابط.';}catch{document.getElementById('short-status').textContent='تعذّر النسخ تلقائيًا. حدّد الرابط وانسخه يدويًا.';}});
+
+/* ============================================================
+   DEVELOPER TOOLS
+   ============================================================ */
+function setToolStatus(id,message,error=false){const el=document.getElementById(id);el.textContent=message;el.classList.toggle('error',error);}
+function copyText(value,statusId){if(!value){setToolStatus(statusId,'لا يوجد محتوى لنسخه.',true);return;} navigator.clipboard.writeText(value).then(()=>setToolStatus(statusId,'تم النسخ.')).catch(()=>setToolStatus(statusId,'تعذّر النسخ. انسخ النص يدويًا.',true));}
+function parseJson(){const raw=document.getElementById('json-input').value;return JSON.parse(raw);}
+document.getElementById('json-format').addEventListener('click',()=>{try{document.getElementById('json-output').textContent=JSON.stringify(parseJson(),null,2);setToolStatus('json-status','JSON صحيح وتم تنسيقه.');}catch(e){setToolStatus('json-status','JSON غير صالح: '+e.message,true);}});
+document.getElementById('json-minify').addEventListener('click',()=>{try{document.getElementById('json-output').textContent=JSON.stringify(parseJson());setToolStatus('json-status','تم ضغط JSON وإزالة المسافات الزائدة.');}catch(e){setToolStatus('json-status','JSON غير صالح: '+e.message,true);}});
+document.getElementById('json-copy').addEventListener('click',()=>copyText(document.getElementById('json-output').textContent,'json-status'));
+const encoder=new TextEncoder(), decoder=new TextDecoder();
+function bytesToBase64(bytes){let binary=''; for(let i=0;i<bytes.length;i+=0x8000) binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(binary);}
+function base64ToBytes(value){const binary=atob(value.replace(/\s/g,''));return Uint8Array.from(binary,c=>c.charCodeAt(0));}
+document.getElementById('base-encode').addEventListener('click',()=>{try{document.getElementById('base-output').textContent=bytesToBase64(encoder.encode(document.getElementById('base-input').value));setToolStatus('base-status','تم الترميز باستخدام UTF-8.');}catch(e){setToolStatus('base-status','تعذّر الترميز: '+e.message,true);}});
+document.getElementById('base-decode').addEventListener('click',()=>{try{document.getElementById('base-output').textContent=decoder.decode(base64ToBytes(document.getElementById('base-input').value));setToolStatus('base-status','تم فك الترميز.');}catch(e){setToolStatus('base-status','قيمة Base64 غير صالحة أو لا تحتوي على UTF-8 صحيح.',true);}});
+document.getElementById('base-copy').addEventListener('click',()=>copyText(document.getElementById('base-output').textContent,'base-status'));
+let currentUuid='';
+document.getElementById('uuid-generate').addEventListener('click',()=>{currentUuid=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});document.getElementById('uuid-output').textContent=currentUuid;});
+document.getElementById('uuid-copy').addEventListener('click',()=>copyText(currentUuid,'uuid-status'));
+function updateTextStats(){const text=document.getElementById('count-input').value;const words=(text.trim().match(/\S+/g)||[]).length;const chars=text.length;const noSpaces=text.replace(/\s/g,'').length;const lines=text?text.split(/\r?\n/).length:0;document.getElementById('count-stats').innerHTML=`<div class="stat"><span class="stat-num mono">${words}</span><span class="stat-label">كلمات</span></div><div class="stat"><span class="stat-num mono">${chars}</span><span class="stat-label">أحرف مع المسافات</span></div><div class="stat"><span class="stat-num mono">${noSpaces}</span><span class="stat-label">أحرف دون مسافات</span></div><div class="stat"><span class="stat-num mono">${lines}</span><span class="stat-label">أسطر</span></div>`;}
+document.getElementById('count-input').addEventListener('input',updateTextStats); updateTextStats();
 </script>
 </body>
 </html>
